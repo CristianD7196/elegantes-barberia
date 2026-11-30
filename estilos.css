@@ -85,7 +85,7 @@ body{
     transition: background-color 0.2s, color 0.2s;
 }
 
-.manu a:hover, 
+.menu a:hover, 
 .menu a.activo {
     color: var(--texto-blanco);
     background-color: var(--bg-tarjeta);
@@ -146,14 +146,17 @@ body{
     gap: 1.5em;
 }
 
-.tarjeta {
+.tarjeta,
+.tarjeta-metrica,
+.tarjeta-formulario {
     background-color: var(--bg-tarjeta);
     border: 1px solid var(--borde-metal);
     border-radius: 8px;
     padding: 1.4em;
 }
 
-.tarjeta h3 {
+.tarjeta h3,
+.tarjeta-formulario h3 {
     margin-bottom: 0.6em;
     color: var(--texto-blanco);
 }
@@ -237,13 +240,13 @@ body{
     font-size: 0.92em;
 }
 
-.alerta-error {
+.alerta.error {
     background-color: rgba(217, 56, 58, 0.2);
     border: 1px solid var(--error-rojo);
     color: #fca5a5;
 }
 
-.alerta-exito {
+.alerta.exito {
     background-color: rgba(46, 139, 87, 0.2);
     border: 1px solid var(--exito-verde);
     color: #86efac;
@@ -253,7 +256,7 @@ body{
     display: none;
 }
 
-.metrica {
+.tarjeta-metrica {
     text-align: center;
 }
 

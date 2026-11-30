@@ -47,7 +47,7 @@ function renderizarTurnos(turnosGuardados) {
 function obtenerFechaDeHoy(){
     var hoy = new Date();
     var anio = hoy.getFullYear();
-    var mes = mes.getMonth() + 1;
+    var mes = hoy.getMonth() + 1;
     var dia = hoy.getDate();
 
     var mesTexto = mes < 10 ? "0" + mes: "" + mes;
