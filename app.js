@@ -23,7 +23,7 @@ function mostrarMensaje(texto, tipo) {
         return;
     }
     mensajeBox.innerHTML = texto;
-    mensajeBox.className = "alerta" + tipo;
+    mensajeBox.className = "alerta-" + tipo;
 }
 
 function renderizarTurnos(turnosGuardados) {
@@ -132,7 +132,9 @@ function iniciarPanelBarbero(){
     var contadorCortes = 0;
     var acumuladorComision = 0;
     var acumuladorPropinas = 0;
-    var tablaBody = document.getElementById("submit", function (evento){
+    var tablaBody = document.getElementById("tablaAtenciones");
+    
+    formAtencion.addEventListener("submit", function(evento){
         evento.preventDefault();
 
         var cliente = document.getElementById("clienteAtendido").value;
@@ -142,7 +144,7 @@ function iniciarPanelBarbero(){
         var valor = Number(opcionServ.getAttribute("data-valor"));
         var aplicaComision = opcionServ.getAttribute("data-comision") === "true";
         var medioPago = document.getElementById("medioPago").value;
-        var propina = Number(document.getElementById("propina")).value;
+        var propina = Number(document.getElementById("propina").value);
         var nota = document.getElementById("notaCorte").value;
 
         if (cliente === "" || isNaN(propina) || propina < 0){
@@ -169,7 +171,7 @@ function iniciarPanelBarbero(){
 
         document.getElementById("totalCortes").innerHTML = contadorCortes;
         document.getElementById("totalComision").innerHTML = "$" + acumuladorComision;
-        document.getElementById("totalPropina").innerHTML = "$" +  acumuladorPropinas;
+        document.getElementById("totalPropinas").innerHTML = "$" +  acumuladorPropinas;
 
         var fila = document.createElement("tr");
         fila.innerHTML =
