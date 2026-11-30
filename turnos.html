@@ -1,0 +1,109 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegantes Barbería | Sacar Turno</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header class="cabecera">
+        <div class="contenedor nav-flex">
+            <div class="marca">
+                <img src="img/logo.jpg" alt="Logo de Elegante Barberia" class="logo-img">
+            </div>
+            <div>
+                <h1>ELEGANTES</h1>
+                <span class="submarca">BARBERÍA • DESDE 2019</span>
+            </div>
+        </div>
+        <nav aria-label="Navegacion principal">
+            <ul class="menu">
+                <li><a href="index.html" class="activo">Inicio</a></li>
+                <li><a href="turnos.html">Sacar turno</a></li>
+                <li><a href="panel.html">Panel Barbero</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+        <section class="seccion">
+            <h2 class="titulo-seccion">Reserva de Turno Online</h2>
+            <p class="texto-secundario">Completá tus datos para registrarte en la barbería y reservar tu horario.</p>
+
+            <div class="grilla-dos">
+                <form id="formTurno" class="tarjeta-formulario" novalidate>
+                    <fieldset>
+                        <legend>Datos del Cliente</legend>
+
+                        <label for="nombre">Nombre y Apellido</label>
+                        <input type="text" name="nombre" id="telefono" placeholder="Ej: Lionel Messi" required>
+
+                        <label for="telefono">Teléfono (WhatsApp)</label>
+                        <input type="tel" name="telefono" id="telefono" placeholder="Ej: 2644112233">
+
+                        <label for="email">Correo Electrónico</label>
+                        <input type="email" name="email" id="email" placeholder="cliente@email.com">
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Detalle del Turno</legend>
+
+                        <label for="servicio">Servicio</label>
+                        <select name="sevicio" id="servicio" required>
+                            <option value="">-- Seleccioná un servicio --</option>
+                            <option value="Corte Clásico / Degradé" data-precio="13000">Corte Clásico / Degradé ($13.000)</option>
+                            <option value="Corte + Barba" data-precio="15000">Corte + Perfilado de Barba ($15.000)</option>
+                            <option value="limpieza Facial Estética" data-precio="10000">Limpieza Facial Estética + Perfilado de Barba ($10.000)</option>
+                        </select>
+
+                        <label for="barbero">Barbero</label>
+                        <select name="barbero" id="barbero" required>
+                            <option value="">-- Seleccioná un Barbero --</option>
+                            <option value="Principal">Lucas</option>
+                            <option value="Staff barbero">Gonza</option>
+                        </select>
+
+                        <label for="fecha">Fecha</label>
+                        <input type="date" name="fecha" id="fecha" required>
+
+                        <label for="hora">Horario Disponible</label>
+                        <select name="hora" id="hora" required>
+                            <option value="">-- Seleccioná un horario --</option>
+                            <option value="10:30">10:30 hs</option>
+                            <option value="11:30">11:30 hs</option>
+                            <option value="18:00">18:00 hs</option>
+                            <option value="19:00">19:00 hs</option>
+                            <option value="20:00">20:00 hs</option>
+                        </select>
+                    </fieldset>
+
+                    <div id="mensajeForm" class="alerta-oculta" role="alert"></div>
+
+                    <button type="submit" class="btn-principal">Confirmar Reserva</button>
+                </form>
+
+                <aside class="tarjeta">
+                    <h3>Resumen de tu Reserva</h3>
+                    <div id="resumenPrevio" class="caja-resumen">
+                        <p>Seleccioná un servicio y horario para ver el importe estimado.</p>
+                    </div>
+
+                    <h3 class="espacio-arriba">Turnos Reservados</h3>
+                    <ul id="listaTurnosCliente" class="lista-registros">
+                        <li class="texto-secundario">Aún no hay turnos cargados en esta sesión.</li>
+                    </ul>
+                </aside>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="pie">
+        <div class="contenedor">
+            <p>Elegantes Barbería San Juan • Rastreador Calivar 29 Norte, Rivadavia</p>
+            <p class="texto-secundario">Sitema Web de Gesti´n de Turnos y Control de Cortes</p>
+        </div>
+    </footer>
+    
+    <script src="app.js"></script>
+</body>
+</html>
