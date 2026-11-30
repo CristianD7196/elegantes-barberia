@@ -23,7 +23,7 @@ function mostrarMensaje(texto, tipo) {
         return;
     }
     mensajeBox.innerHTML = texto;
-    mensajeBox.className = "alerta" + tipo;
+    mensajeBox.className = "alerta " + tipo;
 }
 
 function renderizarTurnos(turnosGuardados) {
@@ -42,6 +42,20 @@ function renderizarTurnos(turnosGuardados) {
         listaTurnos.appendChild(li);
     }
 }
+
+
+function obtenerFechaDeHoy(){
+    var hoy = new Date();
+    var anio = hoy.getFullYear();
+    var mes = mes.getMonth() + 1;
+    var dia = hoy.getDate();
+
+    var mesTexto = mes < 10 ? "0" + mes: "" + mes;
+    var diaTexto = dia < 10 ? "0" + dia: "" + dia;
+
+    return anio + "-" + mesTexto + "-" + diaTexto;
+}
+
 
 function iniciarPaginaTurno() {
     var formTurno = document.getElementById("formTurno");
@@ -82,6 +96,12 @@ function iniciarPaginaTurno() {
 
         if (servicio === "" || barbero === "" || fecha === "" || hora === ""){
             mostrarMensaje("Completá servicio, barbero, fecha y horario.", "error");
+            return;
+        }
+
+        var fechaHoy = obtenerFechaDeHoy();
+        if (fecha < fechaHoy){
+            mostrarMensaje("No podés seleccionar una fecha que ya pasó.", "error");
             return;
         }
 
@@ -132,7 +152,9 @@ function iniciarPanelBarbero(){
     var contadorCortes = 0;
     var acumuladorComision = 0;
     var acumuladorPropinas = 0;
-    var tablaBody = document.getElementById("submit", function (evento){
+    var tablaBody = document.getElementById("tablaAtenciones");
+    
+    formAtencion.addEventListener("submit", function(evento){
         evento.preventDefault();
 
         var cliente = document.getElementById("clienteAtendido").value;
@@ -142,7 +164,7 @@ function iniciarPanelBarbero(){
         var valor = Number(opcionServ.getAttribute("data-valor"));
         var aplicaComision = opcionServ.getAttribute("data-comision") === "true";
         var medioPago = document.getElementById("medioPago").value;
-        var propina = Number(document.getElementById("propina")).value;
+        var propina = Number(document.getElementById("propina").value);
         var nota = document.getElementById("notaCorte").value;
 
         if (cliente === "" || isNaN(propina) || propina < 0){
@@ -169,7 +191,7 @@ function iniciarPanelBarbero(){
 
         document.getElementById("totalCortes").innerHTML = contadorCortes;
         document.getElementById("totalComision").innerHTML = "$" + acumuladorComision;
-        document.getElementById("totalPropina").innerHTML = "$" +  acumuladorPropinas;
+        document.getElementById("totalPropinas").innerHTML = "$" +  acumuladorPropinas;
 
         var fila = document.createElement("tr");
         fila.innerHTML =
