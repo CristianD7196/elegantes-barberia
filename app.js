@@ -23,7 +23,7 @@ function mostrarMensaje(texto, tipo) {
         return;
     }
     mensajeBox.innerHTML = texto;
-    mensajeBox.className = "alerta-" + tipo;
+    mensajeBox.className = "alerta " + tipo;
 }
 
 function renderizarTurnos(turnosGuardados) {
